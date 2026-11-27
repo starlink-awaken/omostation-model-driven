@@ -9,7 +9,7 @@ status: active
 
 # model-driven Architecture
 
-> Architecture overview for **model-driven**. For the full workspace architecture, see [`../../ARCHITECTURE.md`](../../ARCHITECTURE.md).
+> Architecture overview for **model-driven**. For the full workspace architecture, see [`../../../ARCHITECTURE.md`](../../../ARCHITECTURE.md).
 
 ## Responsibilities
 
