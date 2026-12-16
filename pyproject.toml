@@ -3,6 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
+classifiers = ["License :: OSI Approved :: MIT License", "Programming Language :: Python :: 3"]
 name = "model-driven"
 version = "1.0.0"
 description = "Model-Driven Lifecycle Platform — 全生命周期模型驱动平台：MOF扩展 + 7阶段引擎 + 12工具链 + 管理面"
@@ -47,3 +48,6 @@ dev = [
     "pytest>=9.0.3",
     "ruff>=0.8",
 ]
+
+[project.urls]
+Repository = "https://github.com/starlink-awaken/omostation-model-driven"
