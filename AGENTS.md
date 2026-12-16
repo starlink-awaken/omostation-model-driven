@@ -10,25 +10,25 @@ status: active
 
 # AGENTS.md — model-driven
 
-    > Scope: project-local developer guide for `model-driven`.
-    > Workspace rules live in [`https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md`](https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md); project metadata lives in [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml).
+> Scope: project-local developer guide for `model-driven`.
+> Workspace rules live in [`https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md`](https://github.com/starlink-awaken/omostation/blob/main/AGENTS.md); project metadata lives in [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml).
 
-    ## Role
+## Role
 
-    - Layer: M0
-    - Stack: Python / uv / pytest
-    - Responsibility: 生命周期与 Stage/Gate 横切框架
+- Layer: M0
+- Stack: Python / uv / pytest
+- Responsibility: 生命周期与 Stage/Gate 横切框架
 
-    Do not copy volatile facts such as test counts, tool counts, service counts, ports, or current health into this file.
+Do not copy volatile facts such as test counts, tool counts, service counts, ports, or current health into this file.
 
-    ## Before Editing
+## Before Editing
 
-    1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
-    2. Check `git status --short` inside this project and at the workspace root.
-    3. Read the specific source or tests you are about to change.
-    4. Prefer project-local commands and targeted tests.
+1. Read this file and [`CLAUDE.md`](CLAUDE.md) when it exists.
+2. Check `git status --short` inside this project and at the workspace root.
+3. Read the specific source or tests you are about to change.
+4. Prefer project-local commands and targeted tests.
 
-    ## Commands
+## Commands
 
     ```bash
     uv sync
@@ -36,26 +36,26 @@ uv run pytest "tests/" -q
 uv run ruff check "src/"
     ```
 
-    ## Key Files
+## Key Files
 
-    - `src/model_driven/mof/m3_extended.py`
+- `src/model_driven/mof/m3_extended.py`
 - `src/model_driven/lifecycle/`
 - `src/model_driven/fastmcp_server.py`
 
-    ## Gotchas
+## Gotchas
 
-    - `生命周期阶段/门禁定义以代码为 SSOT，不在文档复制数量。`
+- `生命周期阶段/门禁定义以代码为 SSOT，不在文档复制数量。`
 - `跨仓桥接改动要同步 ecos M1/M2 与验证工具。`
 
-    ## Verification
+## Verification
 
-    - Documentation-only changes: run `uv run --with "pyyaml" python "https://github.com/starlink-awaken/omostation/blob/main/bin/ssot/doc-ssot-lint.py" --json` from this project or from the workspace root.
-    - Code changes: run the narrowest relevant project test first, then broaden if shared contracts changed.
-    - Cross-layer behavior: verify the caller and the callee, not just the touched module.
+- Documentation-only changes: run `uv run --with "pyyaml" python "https://github.com/starlink-awaken/omostation/blob/main/bin/ssot/doc-ssot-lint.py" --json` from this project or from the workspace root.
+- Code changes: run the narrowest relevant project test first, then broaden if shared contracts changed.
+- Cross-layer behavior: verify the caller and the callee, not just the touched module.
 
-    ## SSOT Pointers
+## SSOT Pointers
 
-    - Workspace architecture: [`https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md`](https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md)
-    - Layer index: [`https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md`](https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md)
-    - Project metadata: [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml)
-    - Runtime state: [`https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml`](https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml)（运行态文件，未入库；按需用 `bin/gac/materialize-system-state.py` 物化）
+- Workspace architecture: [`https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md`](https://github.com/starlink-awaken/omostation/blob/main/ARCHITECTURE.md)
+- Layer index: [`https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md`](https://github.com/starlink-awaken/omostation/blob/main/LAYER-INDEX.md)
+- Project metadata: [`https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml`](https://github.com/starlink-awaken/omostation/blob/main/docs/project-registry.yaml)
+- Runtime state: [`https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml`](https://github.com/starlink-awaken/omostation/blob/main/.omo/state/system.yaml)（运行态文件，未入库；按需用 `bin/gac/materialize-system-state.py` 物化）
