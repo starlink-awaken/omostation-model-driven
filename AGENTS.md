@@ -2,7 +2,7 @@
 type: ssot
 owner: governance-team
 last_updated: 2026-09-03
-last-reviewed: 2026-09-18
+last-reviewed: 2026-12-23
 
 lifecycle: entry
 status: active
@@ -46,6 +46,7 @@ uv run ruff check "src/"
 
 - `生命周期阶段/门禁定义以代码为 SSOT，不在文档复制数量。`
 - `跨仓桥接改动要同步 ecos M1/M2 与验证工具。`
+- `uv.lock` 按库包约定不入库；`pyproject.toml` 版本范围与 GitHub Actions 由 Dependabot 周更（见 `.github/dependabot.yml`）。
 
 ## Verification
 
